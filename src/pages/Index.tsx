@@ -6,10 +6,10 @@ import ProductCard from '@/components/ProductCard';
 import SEO from '@/components/SEO';
 import { organizationLd, websiteLd } from '@/lib/seo';
 import heroImg from '@/assets/hero_collage.jpg';
-import heroNewYear from '@/assets/hero_newyear.png.asset.json';
+import heroNewYear from '@/assets/hero_newyear.png';
 
 // Новогодняя фотография до конца февраля 2027, затем — обычная
-const heroSrc = new Date() < new Date('2027-03-01T00:00:00+03:00') ? heroNewYear.url : heroImg;
+const heroSrc = new Date() < new Date('2027-03-01T00:00:00+03:00') ? heroNewYear : heroImg;
 import { comboSets, getDefaultProductForCategory, calculateComboPrice } from '@/data/comboSets';
 
 // Простой детерминированный PRNG (mulberry32) — одинаковый сид → одинаковая последовательность

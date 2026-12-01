@@ -111,23 +111,23 @@ export interface Product {
   recommendedIds?: string[];
 }
 
-import leggingsWinter from '@/assets/cat_leggings_winter.png.asset.json';
-import longsleevesWinter from '@/assets/cat_longsleeves_winter.png.asset.json';
-import tanksWinter from '@/assets/cat_tanks_winter.png.asset.json';
-import rashguardsWinter from '@/assets/cat_rashguards_winter.png.asset.json';
-import bagsWinter from '@/assets/cat_bags_winter.png.asset.json';
-import topsWinter from '@/assets/cat_tops_winter.png.asset.json';
+import leggingsWinter from '@/assets/cat_leggings_winter.png';
+import longsleevesWinter from '@/assets/cat_longsleeves_winter.png';
+import tanksWinter from '@/assets/cat_tanks_winter.png';
+import rashguardsWinter from '@/assets/cat_rashguards_winter.png';
+import bagsWinter from '@/assets/cat_bags_winter.png';
+import topsWinter from '@/assets/cat_tops_winter.png';
 
 // Зимние обложки категорий до конца февраля 2027, затем — обычные
 const isWinterSeason = new Date() < new Date('2027-03-01T00:00:00+03:00');
 
 export const categories = [
-  { slug: 'leggings' as const, name: 'Леггинсы', image: isWinterSeason ? leggingsWinter.url : catLeggingsCover },
-  { slug: 'tops' as const, name: 'Топы', image: isWinterSeason ? topsWinter.url : catTopsCover },
-  { slug: 'tanks' as const, name: 'Майки', image: isWinterSeason ? tanksWinter.url : catTanksCover },
-  { slug: 'rashguards' as const, name: 'Рашгарды', image: isWinterSeason ? rashguardsWinter.url : catRashguardsCover },
-  { slug: 'bags' as const, name: 'Сумки', image: isWinterSeason ? bagsWinter.url : bagBlueFront },
-  { slug: 'longsleeves' as const, name: 'Лонгсливы', image: isWinterSeason ? longsleevesWinter.url : catLongsleevesCover },
+  { slug: 'leggings' as const, name: 'Леггинсы', image: isWinterSeason ? leggingsWinter : catLeggingsCover },
+  { slug: 'tops' as const, name: 'Топы', image: isWinterSeason ? topsWinter : catTopsCover },
+  { slug: 'tanks' as const, name: 'Майки', image: isWinterSeason ? tanksWinter : catTanksCover },
+  { slug: 'rashguards' as const, name: 'Рашгарды', image: isWinterSeason ? rashguardsWinter : catRashguardsCover },
+  { slug: 'bags' as const, name: 'Сумки', image: isWinterSeason ? bagsWinter : bagBlueFront },
+  { slug: 'longsleeves' as const, name: 'Лонгсливы', image: isWinterSeason ? longsleevesWinter : catLongsleevesCover },
 ];
 
 // Shared specs/descriptions
