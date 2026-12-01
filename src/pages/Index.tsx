@@ -9,7 +9,8 @@ import heroImg from '@/assets/hero_collage.jpg';
 import heroNewYear from '@/assets/hero_newyear.png';
 
 // Новогодняя фотография до конца февраля 2027, затем — обычная
-const heroSrc = new Date() < new Date('2027-03-01T00:00:00+03:00') ? heroNewYear : heroImg;
+const isNewYearHero = new Date() < new Date('2027-03-01T00:00:00+03:00');
+const heroSrc = isNewYearHero ? heroNewYear : heroImg;
 import { comboSets, getDefaultProductForCategory, calculateComboPrice } from '@/data/comboSets';
 
 // Простой детерминированный PRNG (mulberry32) — одинаковый сид → одинаковая последовательность
@@ -50,11 +51,11 @@ const Index = () => {
               src={heroSrc}
               alt="āsana — премиальная спортивная одежда"
               width={1920}
-              height={1071}
+              height={isNewYearHero ? 1372 : 1071}
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="w-full h-full object-cover aspect-[16/9] lg:aspect-auto lg:max-h-[80vh]"
+              className={isNewYearHero ? "w-full h-full object-cover object-[center_20%] aspect-[1920/1372] lg:max-h-[88vh]" : "w-full h-full object-cover aspect-[16/9] lg:aspect-auto lg:max-h-[80vh]"}
             />
           </div>
           <div className="flex flex-col justify-center items-center text-center px-6 py-12 lg:px-16 lg:py-0 lg:w-[420px]">
