@@ -6,6 +6,10 @@ import ProductCard from '@/components/ProductCard';
 import SEO from '@/components/SEO';
 import { organizationLd, websiteLd } from '@/lib/seo';
 import heroImg from '@/assets/hero_collage.jpg';
+import heroNewYear from '@/assets/hero_newyear.png.asset.json';
+
+// Новогодняя фотография до конца февраля 2027, затем — обычная
+const heroSrc = new Date() < new Date('2027-03-01T00:00:00+03:00') ? heroNewYear.url : heroImg;
 import { comboSets, getDefaultProductForCategory, calculateComboPrice } from '@/data/comboSets';
 
 // Простой детерминированный PRNG (mulberry32) — одинаковый сид → одинаковая последовательность
@@ -43,7 +47,7 @@ const Index = () => {
         <div className="grid lg:grid-cols-[1fr_auto] items-stretch">
           <div className="relative">
             <img
-              src={heroImg}
+              src={heroSrc}
               alt="āsana — премиальная спортивная одежда"
               width={1920}
               height={1071}
